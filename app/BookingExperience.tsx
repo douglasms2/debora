@@ -13,6 +13,15 @@ const services = [
   { id: "spa", name: "Spa dos pés", time: "45–60min", desc: "Uma pausa de cuidado com hidratação e atenção aos detalhes.", tag: "Bem-estar" },
 ];
 
+const nailModels = [
+  { name: "Nude clássico", shape: "Amendoada", tone: "nude", note: "Discreto, elegante e fácil de combinar." },
+  { name: "Francesinha fina", shape: "Quadrada suave", tone: "french", note: "Um clássico com acabamento delicado." },
+  { name: "Vinho profundo", shape: "Oval", tone: "wine", note: "Sofisticação para dias e eventos especiais." },
+  { name: "Rosé translúcido", shape: "Amendoada curta", tone: "rose", note: "Naturalidade com brilho na medida." },
+  { name: "Minimalista", shape: "Bailarina", tone: "minimal", note: "Linhas sutis e personalidade sem excessos." },
+  { name: "Brilho delicado", shape: "Oval curta", tone: "glow", note: "Luz suave para um resultado refinado." },
+];
+
 const slots: Record<string, string[]> = {
   "Ter, 21 jul": ["08:30", "10:30", "14:00", "16:30"],
   "Qua, 22 jul": ["09:00", "13:30", "15:30", "18:00"],
@@ -56,7 +65,7 @@ export function BookingExperience() {
     <main>
       <header className="topbar">
         <a className="brand" href="#inicio" aria-label="Nail and Design Studio, início"><span className="brand-mark">N&amp;D</span><span>Nail&amp;Design<small>studio · Jataí</small></span></a>
-        <nav aria-label="Navegação principal"><a href="#servicos">Serviços</a><a href="#experiencia">Experiência</a><a href="#ferramentas">Descubra</a><a href="#duvidas">Dúvidas</a></nav>
+        <nav aria-label="Navegação principal"><a href="#servicos">Serviços</a><a href="#modelos">Modelos</a><a href="#portfolio">Portfólio</a><a href="#ferramentas">Descubra</a><a href="#duvidas">Dúvidas</a></nav>
         <a className="button button-small" href="#agendar">Agendar horário</a>
       </header>
 
@@ -68,6 +77,10 @@ export function BookingExperience() {
       <section className="marquee" aria-label="Diferenciais"><span>Acabamento fino</span><i>◆</i><span>Higiene & cuidado</span><i>◆</i><span>Pontualidade</span><i>◆</i><span>Experiência personalizada</span></section>
 
       <section className="section" id="servicos"><div className="section-head"><div><p className="eyebrow">Cuidados pensados para você</p><h2>Escolha como quer se sentir</h2></div><p>Não sabe qual técnica é ideal? Use o diagnóstico rápido abaixo ou fale com a Débora antes de reservar.</p></div><div className="service-grid">{services.map((item, index) => <article className="service-card" key={item.id}><span className="service-number">0{index + 1}</span><span className="tag">{item.tag}</span><h3>{item.name}</h3><p>{item.desc}</p><footer><span>≈ {item.time}</span><button onClick={() => { setService(item.id); document.querySelector("#agendar")?.scrollIntoView({ behavior: "smooth" }); }}>Escolher →</button></footer></article>)}</div></section>
+
+      <section className="models-section" id="modelos"><div className="models-title"><p className="eyebrow">Catálogo de inspirações</p><h2>Modelos para encontrar o seu estilo</h2><p>Salve seus favoritos e mostre à Débora no atendimento. Formato, comprimento e cor são personalizados para valorizar suas mãos e sua rotina.</p></div><div className="models-grid">{nailModels.map((model, index) => <article className="model-card" key={model.name}><div className={`model-art ${model.tone}`} aria-label={`Inspiração ${model.name}`}><span className="sample-nail nail-a"></span><span className="sample-nail nail-b"></span><span className="sample-nail nail-c"></span><b>0{index + 1}</b></div><div className="model-copy"><span>{model.shape}</span><h3>{model.name}</h3><p>{model.note}</p><a href={waLink(`Olá, Débora! Gostei da inspiração “${model.name}” (${model.shape}) e quero saber se combina comigo.`)} target="_blank" rel="noreferrer">Quero este estilo →</a></div></article>)}</div><p className="models-note">As imagens desta seção são referências visuais de estilo. O resultado final depende da avaliação, técnica e características de cada unha.</p></section>
+
+      <section className="portfolio-section" id="portfolio"><div className="portfolio-copy"><p className="eyebrow">Trabalhos reais</p><h2>Feito pela Débora, pensado para cada cliente</h2><p>Conheça o trabalho e os bastidores publicados pela própria Débora. As imagens abaixo são carregadas diretamente do perfil oficial no Instagram.</p><a className="button" href="https://www.instagram.com/deboraalima53/" target="_blank" rel="noreferrer">Ver portfólio completo ↗</a></div><div className="instagram-wall"><div className="instagram-frame"><iframe src="https://www.instagram.com/deboraalima53/embed" title="Perfil da Débora Lima no Instagram" loading="lazy" allow="encrypted-media" /></div><div className="instagram-frame reel"><iframe src="https://www.instagram.com/reel/DaA5UzIOITy/embed/captioned" title="Trabalho publicado por Débora Lima" loading="lazy" allow="encrypted-media" /></div></div></section>
 
       <section className="experience" id="experiencia"><div className="experience-visual"><div className="quote-card"><span>“</span><p>Unhas bem cuidadas não são detalhe. São parte de como você se apresenta ao mundo.</p></div></div><div className="experience-copy"><p className="eyebrow">A experiência Nail&amp;Design</p><h2>Seu horário é seu. E cada detalhe também.</h2><div className="steps"><div><b>01</b><p><strong>Escuta</strong><br/>Entendemos sua rotina, gosto e o que suas unhas precisam.</p></div><div><b>02</b><p><strong>Técnica personalizada</strong><br/>Formato, comprimento e acabamento escolhidos com você.</p></div><div><b>03</b><p><strong>Cuidado contínuo</strong><br/>Orientações e lembrete para manter o resultado bonito.</p></div></div></div></section>
 
