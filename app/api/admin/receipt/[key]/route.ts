@@ -1,8 +1,8 @@
-import { getChatGPTUser } from "../../../../chatgpt-auth";
+import { getAdminUser } from "../../../../chatgpt-auth";
 import { getReceipt } from "../../../../../db/bookings";
 
 export async function GET(_request: Request, context: { params: Promise<{ key: string }> }) {
-  if (!await getChatGPTUser()) return new Response("Não autorizado", { status: 401 });
+  if (!await getAdminUser()) return new Response("Não autorizado", { status: 401 });
   const { key } = await context.params;
   const object = await getReceipt(key);
   if (!object) return new Response("Comprovante não encontrado", { status: 404 });

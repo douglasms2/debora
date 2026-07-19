@@ -15,6 +15,7 @@ const PERCENT_ENCODED_UTF8 = "percent-encoded-utf-8";
 const SIGN_IN_PATH = "/signin-with-chatgpt";
 const SIGN_OUT_PATH = "/signout-with-chatgpt";
 const CALLBACK_PATH = "/callback";
+const ADMIN_EMAILS = new Set(["maiksondouglasdasilva6@gmail.com"]);
 
 export async function getChatGPTUser(): Promise<ChatGPTUser | null> {
   const requestHeaders = await headers();
@@ -42,6 +43,19 @@ export async function requireChatGPTUser(
   if (user) return user;
 
   redirect(chatGPTSignInPath(returnTo));
+}
+
+export async function getAdminUser(): Promise<ChatGPTUser | null> {
+  const user = await getChatGPTUser();
+  if (!user || !ADMIN_EMAILS.has(user.email.toLowerCase())) return null;
+  return user;
+}
+
+export async function requireAdminUser(returnTo: string): Promise<ChatGPTUser> {
+  const user = await getChatGPTUser();
+  if (!user) redirect(chatGPTSignInPath(returnTo));
+  if (!ADMIN_EMAILS.has(user.email.toLowerCase())) redirect("/");
+  return user;
 }
 
 export function chatGPTSignInPath(returnTo: string): string {

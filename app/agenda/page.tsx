@@ -1,4 +1,4 @@
-import { chatGPTSignOutPath, requireChatGPTUser } from "../chatgpt-auth";
+import { chatGPTSignOutPath, requireAdminUser } from "../chatgpt-auth";
 import { listBookings } from "../../db/bookings";
 import { AgendaClient } from "./AgendaClient";
 import Link from "next/link";
@@ -7,7 +7,7 @@ import "./agenda.css";
 export const dynamic = "force-dynamic";
 
 export default async function AgendaPage() {
-  const user = await requireChatGPTUser("/agenda");
+  const user = await requireAdminUser("/agenda");
   const bookings = await listBookings();
 
   return (
