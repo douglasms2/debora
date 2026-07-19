@@ -15,7 +15,10 @@ const PERCENT_ENCODED_UTF8 = "percent-encoded-utf-8";
 const SIGN_IN_PATH = "/signin-with-chatgpt";
 const SIGN_OUT_PATH = "/signout-with-chatgpt";
 const CALLBACK_PATH = "/callback";
-const ADMIN_EMAILS = new Set(["maiksondouglasdasilva6@gmail.com"]);
+const ADMIN_EMAILS = new Set([
+  "maiksondouglasdasilva6@gmail.com",
+  "deboragouveia98@gmail.com",
+]);
 
 export async function getChatGPTUser(): Promise<ChatGPTUser | null> {
   const requestHeaders = await headers();
