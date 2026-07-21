@@ -52,10 +52,25 @@ export function AgendaClient({ initialBookings }: { initialBookings: BookingReco
       if (!response.ok) throw new Error("Não foi possível atualizar.");
       setBookings((current) => current.map((booking) => (booking.id === id ? { ...booking, status } : booking)));
       setMessage(status === "confirmed" ? "Agendamento confirmado." : "Agendamento cancelado e horário liberado.");
+      return true;
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Não foi possível atualizar.");
+      return false;
     } finally {
       setUpdating(null);
+    }
+  }
+
+  async function confirmAndOpenCalendar(booking: BookingRecord) {
+    const calendarWindow = window.open("about:blank", "_blank");
+    const confirmed = await updateStatus(booking.id, "confirmed");
+    if (confirmed && calendarWindow) {
+      calendarWindow.opener = null;
+      calendarWindow.location.href = calendarUrl(booking);
+      setMessage("Agendamento confirmado. Revise o evento aberto no Google Agenda e toque em Salvar.");
+    } else {
+      calendarWindow?.close();
+      if (confirmed) setMessage("Agendamento confirmado. Use o botão Adicionar ao Google Agenda para incluir o evento.");
     }
   }
 
@@ -94,7 +109,7 @@ export function AgendaClient({ initialBookings }: { initialBookings: BookingReco
             <div className="booking-actions">
               <a href={`/api/admin/receipt/${encodeURIComponent(booking.receipt_key)}`} target="_blank">Ver comprovante</a>
               {booking.status === "pending" && (
-                <button disabled={updating === booking.id} onClick={() => updateStatus(booking.id, "confirmed")}>Confirmar</button>
+                <button disabled={updating === booking.id} onClick={() => confirmAndOpenCalendar(booking)}>Confirmar e abrir Google Agenda</button>
               )}
               {booking.status === "confirmed" && <a href={calendarUrl(booking)} target="_blank" rel="noreferrer">Adicionar ao Google Agenda</a>}
               {booking.status !== "cancelled" && (
