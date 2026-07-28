@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import "./globals.css";
 import "./gallery.css";
 import "./booking-system.css";
+import "./hero-photo.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const incoming = await headers();

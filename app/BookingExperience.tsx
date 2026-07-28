@@ -16,10 +16,10 @@ const services = [
 
 const nailModels = [
   { name: "Nude clássico", shape: "Amendoada", tone: "nude", image: "/images/nude-classico-debora.jpeg", note: "Discreto, elegante e fácil de combinar." },
-  { name: "Francesinha fina", shape: "Quadrada suave", tone: "french", image: null, note: "Um clássico com acabamento delicado." },
-  { name: "Vinho profundo", shape: "Oval", tone: "wine", image: null, note: "Sofisticação para dias e eventos especiais." },
-  { name: "Rosé translúcido", shape: "Amendoada curta", tone: "rose", image: null, note: "Naturalidade com brilho na medida." },
-  { name: "Minimalista", shape: "Bailarina", tone: "minimal", image: "/images/minimalista-debora.jpeg", note: "Linhas sutis e personalidade sem excessos." },
+  { name: "Francesinha fina", shape: "Amendoada", tone: "french", image: "/images/francesinha-debora.jpeg", note: "Um clássico com acabamento delicado." },
+  { name: "Vermelho clássico", shape: "Amendoada", tone: "wine", image: "/images/vermelho-classico-debora.jpeg", note: "Vermelho marcante com decoração delicada de cerejinhas." },
+  { name: "Preto clássico", shape: "Amendoada curta", tone: "rose", image: "/images/preto-classico-debora.jpeg", note: "Intenso, elegante e sempre atual." },
+  { name: "Minimalista", shape: "Amendoada", tone: "minimal", image: "/images/minimalista-debora-v2.jpeg", note: "Linhas sutis e personalidade sem excessos." },
   { name: "Brilho delicado", shape: "Oval curta", tone: "glow", image: "/images/brilho-delicado-debora.jpeg", note: "Luz suave para um resultado refinado." },
 ];
 
@@ -123,7 +123,7 @@ export function BookingExperience() {
 
       <section className="hero" id="inicio">
         <div className="hero-copy"><p className="eyebrow">Nail designer em Jataí · Atendimento com hora marcada</p><h1>Elegância que começa <em>nas pontas dos dedos.</em></h1><p className="lead">Unhas naturais, resistentes e impecáveis — cuidadas com técnica, calma e atenção à sua rotina.</p><div className="hero-actions"><a className="button" href="#agendar">Ver horários disponíveis</a><a className="text-link" href={waLink("Olá, Débora! Encontrei o Nail&Design Studio e gostaria de tirar uma dúvida.")} target="_blank" rel="noreferrer">Falar com a Débora ↗</a></div><div className="trust-row"><span><b>5,0</b> no Google</span><span><b>Hora marcada</b> sem correria</span><span><b>Jataí–GO</b> fácil acesso</span></div></div>
-        <div className="hero-art" aria-label="Composição visual da marca Nail and Design"><div className="arch-card"><div className="nail nail-one"></div><div className="nail nail-two"></div><div className="nail nail-three"></div><p>Seu momento.<br/><strong>Seu estilo.</strong></p></div><span className="spark spark-one">✦</span><span className="spark spark-two">✦</span><div className="floating-note"><b>Acabamento natural</b><span>Beleza que combina com você</span></div></div>
+        <div className="hero-art" aria-label="Trabalho realizado por Débora Lima"><div className="arch-card hero-photo"><img src="/images/hero-debora.jpeg" alt="Francesinha branca com decoração floral, trabalho realizado por Débora Lima" /><div className="hero-photo-shade"></div><p>Seu momento.<br/><strong>Seu estilo.</strong></p></div><span className="spark spark-one">✦</span><span className="spark spark-two">✦</span><div className="floating-note"><b>Acabamento natural</b><span>Beleza que combina com você</span></div></div>
       </section>
 
       <section className="marquee" aria-label="Diferenciais"><span>Acabamento fino</span><i>◆</i><span>Higiene & cuidado</span><i>◆</i><span>Pontualidade</span><i>◆</i><span>Experiência personalizada</span></section>
